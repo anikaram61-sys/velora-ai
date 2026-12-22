@@ -1,0 +1,8 @@
+const form=document.querySelector("#chatForm");
+const input=document.querySelector("#messageInput");
+const messages=document.querySelector("#messages");
+const clearBtn=document.querySelector("#clearBtn");
+function addMessage(text,kind){const row=document.createElement("div");row.className="message "+kind;if(kind==="bot"){const avatar=document.createElement("span");avatar.className="avatar";avatar.textContent="V";row.append(avatar)}const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.append(bubble);messages.append(row);messages.scrollTop=messages.scrollHeight}
+function demoReply(text){const t=text.toLowerCase();if(/كيفك|كيف حالك|شلونك/.test(t))return "أنا بخير، شكراً لسؤالك! 😊 كيفك إنت؟";if(/مرحبا|اهلا|أهلا|هاي|hello|hi/.test(t))return "أهلاً فيك من جديد! كيف ماشي يومك؟";if(/شكرا|يسلمو|مشكور/.test(t))return "العفو! إذا حابب تحكي عن أي شي، أنا هون أسمعك.";if(/تعبان|زعلان|مضايق|حزين/.test(t))return "آسفة إنك عم تمر بشعور متعب. بتحب تحكيلي شو صار؟";if(/حلوة|جميلة|لطيفة/.test(t))return "شكراً على كلامك اللطيف! 😊";if(/باي|مع السلامة/.test(t))return "مع السلامة، بتمنالك وقت هادئ ويوم أحسن.";return "عم أسمعك. فيك تحكيلي أكتر عن هالموضوع؟ (ملاحظة: النسخة الحالية تجريبية وردودها محدودة.)"}
+form.addEventListener("submit",e=>{e.preventDefault();const text=input.value.trim();if(!text)return;addMessage(text,"user");input.value="";window.setTimeout(()=>addMessage(demoReply(text),"bot"),350)});
+clearBtn.addEventListener("click",()=>{messages.replaceChildren();addMessage("أهلاً فيك من جديد! 💜 شو حابب نحكي اليوم؟","bot");input.focus()});
